@@ -1,0 +1,40 @@
+[project]
+name = "stage28-operations-desk"
+version = "1.0.0"
+description = "Four divisions, one way to handle exceptions: a refund corrected once, and simple rules tested against a small classifier and two real AI models. On 200 new cases the classifier beat the rules. Fictional company, synthetic data."
+requires-python = ">=3.11"
+classifiers = ["License :: Other/Proprietary License", "Private :: Do Not Upload"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.6", "pip-audit>=2.7", "jsonschema>=4.20"]
+browser = ["playwright>=1.45"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["meridian*"]
+
+[tool.setuptools.package-data]
+"meridian.web" = ["static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "C4", "SIM"]
+ignore = ["S101", "S311", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S603", "S607", "S310"]
+"meridian/web/pages*.py" = ["E501"]  # HTML templates read better unwrapped
+"realruns/*.py" = ["E501"]  # prompts and whole sentences
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = ["browser: needs Playwright and Chromium"]
+addopts = "-ra"

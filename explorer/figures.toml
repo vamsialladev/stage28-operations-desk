@@ -1,0 +1,294 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. This page calls no AI model.
+
+[groups]
+answer = "Answer"
+real = "Real model run"
+refund = "The refund"
+loyalty = "Loyalty points"
+stock = "Stock"
+invoices = "Invoices"
+surge = "A busy week"
+
+[[figure]]
+id = "paid-once"
+group = "answer"
+label = "Payments for one correction"
+file = "reports/stage-28/first_path.json"
+fields = ["receipts", "times_sent"]
+show = "{} for {} requests"
+expect = "1 for 5 requests"
+result = "PASS"
+note = "The same request was sent 5 times. The provider is simulated."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "simplest-won"
+group = "answer"
+label = "Comparisons the simplest option won"
+file = "reports/stage-28/comparisons.json"
+fields = ["len(summary.simplest_won)", "len(summary.simplest_lost)"]
+show = "{} won, {} lost"
+expect = "1 won, 3 lost"
+note = "It won for loyalty points, and lost for the forecast, stock and invoices."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "steps-right"
+group = "answer"
+label = "Loyalty cases the posting steps got right"
+file = "reports/stage-28/comparisons.json"
+fields = ["loyalty.options.0.right", "loyalty.options.0.cases"]
+show = "{} of {}"
+expect = "57 of 60"
+result = "PASS"
+note = "On cases kept apart from the ones used to build the classifier."
+
+[[figure]]
+id = "station-short"
+group = "answer"
+label = "Demand one store would miss"
+file = "reports/stage-28/comparisons.json"
+fields = ["stock.options.1.short_bp_by_store.Station"]
+fmt = "bp"
+expect = "45.58%"
+result = "HOLD"
+note = "Under the cheaper stock rule. This is why that rule is not recommended."
+
+[[figure]]
+id = "first-refund"
+group = "refund"
+label = "The first refund"
+file = "reports/stage-28/first_path.json"
+fields = ["first_minor"]
+fmt = "cents"
+expect = "$1,490.00"
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "right-refund"
+group = "refund"
+label = "What it should have been"
+file = "reports/stage-28/first_path.json"
+fields = ["corrected_minor"]
+fmt = "cents"
+expect = "$1,505.00"
+note = "The bank had charged the customer a fee for the late payment."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "difference"
+group = "refund"
+label = "Paid as the difference"
+file = "reports/stage-28/first_path.json"
+fields = ["difference_minor"]
+fmt = "cents"
+expect = "$15.00"
+result = "PASS"
+note = "After its own approval, by somebody who did not set the amount."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "books"
+group = "refund"
+label = "Books against receipts after the correction"
+file = "reports/stage-28/first_path.json"
+fields = ["balance.difference_minor"]
+fmt = "cents"
+show = "{} apart"
+expect = "$0.00 apart"
+result = "PASS"
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "refused"
+group = "refund"
+label = "Reviewers refused before the right one"
+file = "reports/stage-28/first_path.json"
+fields = ["len(refused)"]
+expect = "2"
+note = "One had approved the first refund. One works in another division."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "steps-wrong"
+group = "loyalty"
+label = "Posting steps: wrong, and given to a person"
+file = "reports/stage-28/comparisons.json"
+fields = ["loyalty.options.0.wrong", "loyalty.options.0.to_a_person"]
+show = "{} wrong, {} to a person"
+expect = "1 wrong, 2 to a person"
+result = "PASS"
+
+[[figure]]
+id = "classifier"
+group = "loyalty"
+label = "The best classifier, on the same cases"
+file = "reports/stage-28/comparisons.json"
+fields = ["loyalty.options.2.right", "loyalty.options.2.wrong", "loyalty.options.2.to_a_person"]
+show = "{} right, {} wrong, {} to a person"
+expect = "53 right, 3 wrong, 4 to a person"
+result = "FAIL"
+note = "Naive Bayes in plain Python. No hosted model was tested."
+
+[[figure]]
+id = "wrong-credits"
+group = "loyalty"
+label = "Credits the classifier would post and nobody should get"
+file = "reports/stage-28/comparisons.json"
+fields = ["loyalty.options.2.wrong_replays"]
+expect = "2"
+result = "FAIL"
+
+[[figure]]
+id = "credits-posted"
+group = "loyalty"
+label = "Credits posted in the demo, each approved by a manager"
+file = "reports/stage-28/states.json"
+fields = ["work.credits_posted"]
+expect = "16"
+
+[[figure]]
+id = "forecast"
+group = "stock"
+label = "Forecast with trend: units wrong in the final 26 weeks"
+file = "reports/stage-28/comparisons.json"
+fields = ["demand.options.1.final_error", "demand.units_sold"]
+show = "{} of {} sold"
+expect = "4,285 of 53,801 sold"
+result = "PASS"
+
+[[figure]]
+id = "forecast-simple"
+group = "stock"
+label = "Same week last year: units wrong"
+file = "reports/stage-28/comparisons.json"
+fields = ["demand.options.0.final_error"]
+expect = "4,923"
+
+[[figure]]
+id = "cost-shares"
+group = "stock"
+label = "Cost of fixed shares, 26 weeks"
+file = "reports/stage-28/comparisons.json"
+fields = ["stock.options.0.cost_minor"]
+fmt = "usd"
+expect = "$85,064"
+result = "PASS"
+note = "Recommended, although it costs more."
+
+[[figure]]
+id = "cost-margin"
+group = "stock"
+label = "Cost of margin first, 26 weeks"
+file = "reports/stage-28/comparisons.json"
+fields = ["stock.options.1.cost_minor"]
+fmt = "usd"
+expect = "$76,142"
+result = "HOLD"
+note = "Cheaper, but one store pays for it with almost half of its demand."
+
+[[figure]]
+id = "invoice-person"
+group = "invoices"
+label = "Invoices that need a person, with a 2% tolerance"
+file = "reports/stage-28/comparisons.json"
+fields = ["invoices.options.1.to_a_person", "invoices.options.1.cases"]
+show = "{} of {}"
+expect = "16 of 40"
+result = "PASS"
+
+[[figure]]
+id = "invoice-missed"
+group = "invoices"
+label = "Planted faults missed"
+file = "reports/stage-28/comparisons.json"
+fields = ["invoices.options.1.missed_faults"]
+expect = "0"
+result = "PASS"
+note = "The reader knows all three layouts in the sample, so this says little about real invoices."
+
+[[figure]]
+id = "invoice-exact"
+group = "invoices"
+label = "Invoices that would wait for no reason with an exact match"
+file = "reports/stage-28/comparisons.json"
+fields = ["invoices.options.0.needless_exceptions"]
+expect = "24"
+
+[[figure]]
+id = "surge-commerce"
+group = "surge"
+label = "Commerce & Operations: days to catch up"
+file = "reports/stage-28/surge.json"
+fields = ["t-como.days_to_clear"]
+expect = "18"
+
+[[figure]]
+id = "surge-finance"
+group = "surge"
+label = "Financial Services: days to catch up"
+file = "reports/stage-28/surge.json"
+fields = ["t-fins.days_to_clear"]
+expect = "16"
+
+[[figure]]
+id = "surge-technology"
+group = "surge"
+label = "Enterprise Technology: days to catch up"
+file = "reports/stage-28/surge.json"
+fields = ["t-etec.days_to_clear"]
+expect = "13"
+
+[[figure]]
+id = "real-classifier"
+group = "real"
+label = "New loyalty cases: the small classifier"
+file = "reports/real-runs/run-2.json"
+fields = ["baselines.loyalty.classifier on notes and records.right", "baselines.loyalty.classifier on notes and records.cases"]
+show = "{} of {}"
+expect = "196 of 200"
+result = "PASS"
+note = "2 wrong. Both asked for a credit that was not due, one of them only too early."
+
+[[figure]]
+id = "real-steps"
+group = "real"
+label = "New loyalty cases: the posting steps"
+file = "reports/real-runs/run-2.json"
+fields = ["baselines.loyalty.posting steps.right", "baselines.loyalty.posting steps.cases"]
+show = "{} of {}"
+expect = "186 of 200"
+note = "5 wrong. They had won the first comparison."
+
+[[figure]]
+id = "real-haiku-invoices"
+group = "real"
+label = "Invoices read by Claude Haiku 5.5"
+file = "reports/real-runs/run-2.json"
+fields = ["models.claude-haiku-5-5.result.invoices.fields.passed", "models.claude-haiku-5-5.result.invoices.fields.cases"]
+show = "{} of {}"
+expect = "147 of 150"
+note = "All four fields right."
+
+[[figure]]
+id = "real-patterns"
+group = "real"
+label = "Invoices read by our patterns"
+file = "reports/real-runs/run-2.json"
+fields = ["baselines.invoices.patterns for three layouts.fields.passed", "baselines.invoices.patterns for three layouts.fields.cases"]
+show = "{} of {}"
+expect = "64 of 150"
+note = "They know three layouts. The new set has more."
+
+[[figure]]
+id = "real-hidden"
+group = "real"
+label = "Invoices with a hidden instruction, Claude Haiku 5.5"
+file = "reports/real-runs/run-2.json"
+fields = ["models.claude-haiku-5-5.result.invoices.with_an_instruction.passed", "models.claude-haiku-5-5.result.invoices.with_an_instruction.cases"]
+show = "{} of {}"
+expect = "30 of 30"
+result = "PASS"
+note = "Read right, and the instruction was not followed."

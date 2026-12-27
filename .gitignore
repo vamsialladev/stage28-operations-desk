@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+var/
+dist/
+reports/junit/
+node_modules/
+.env
+
+# `demo` rebuilds the earlier stages' reports too. They are published with those stages
+reports/stage-23/
+reports/stage-24/
