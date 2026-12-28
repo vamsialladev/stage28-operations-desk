@@ -24,7 +24,7 @@ Loyalty: on the first 60 cases the posting steps won, 57 right against 53 for th
 | Before | Use the posting steps. Do not use the classifier. For invoices, use a 2% tolerance and let a person release every payment run. Patterns read three known layouts, and no model was tried. |
 | Now | Two changes. Let the classifier run beside the posting steps without acting, and decide after a third set of cases. Use Claude Haiku 5.5 to read invoices in layouts the patterns do not know. The 2% tolerance and the checks stay in ordinary code, and a person still releases every payment run. |
 
-It concerns DEC-280002 and DEC-280004. The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.
+It concerns DEC-280002 and DEC-280004. The changed recommendations were drafted by an AI assistant and approved by Vamsi on 2026-12-27. No independent person has reviewed them.
 
 The app of this stage still calls no model. Its saved figures and decisions are the ones from before the run, and its first page points to this one.
 

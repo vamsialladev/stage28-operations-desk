@@ -2,7 +2,7 @@
 
 > Published copy of a private working repository: Stage 28, with the earlier modules it uses. The history of the working repository is not included.
 
-Can four divisions share one way of handling exceptions, and where is a simple rule enough? This repository works out the answer: **share the office, not the rules. The simplest option won 1 of 4 comparisons.** On 200 new cases the one that had won lost: the small classifier got 196 right and the posting steps 186, so the two should now run side by side. The owner of this project approved the four recommendations on 2026-12-25. The change after the new cases is pending the owner's review. The simulated decision owners have not decided yet.
+Can four divisions share one way of handling exceptions, and where is a simple rule enough? This repository works out the answer: **share the office, not the rules. The simplest option won 1 of 4 comparisons.** On 200 new cases the one that had won lost: the small classifier got 196 right and the posting steps 186, so the two should now run side by side. The owner of this project approved the four recommendations on 2026-12-25. The change after the new cases was approved by Vamsi on 2026-12-27. The simulated decision owners have not decided yet.
 
 This is an independent case study. Meridian Global Group is fictional. Its customers, stores, people and results are synthetic, and no money moves. Nothing here is employment history.
 
@@ -33,7 +33,7 @@ The operations app itself is a local demo. Two commands start it, with nothing t
 | CI | eight jobs, once for each pull request and once for `main`: lint, tests and audit on Python 3.11 and 3.12, browser, Results Explorer, container, rebuild of the saved results, links, secret scan |
 | Status | prototype, built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
-Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say which ones I have reviewed.
+Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say when I approved them.
 
 ## Problem
 
@@ -119,7 +119,7 @@ The same question went to two real models: 350 sealed cases for each. All of it 
 
 Loyalty: on the first 60 cases the posting steps won, 57 right against 53 for the classifier that sees notes and records. On 200 new cases it is the other way round: 196 right and 2 wrong for the classifier, 186 right and 5 wrong for the steps. A language model adds nothing here: Claude Haiku 5.5 got 178 right and Claude Sonnet 5.6 186, with the same steps in its instructions. Invoices: our patterns read 64 of 150, because they know only three layouts. Claude Haiku 5.5 read 147 of 150 and Claude Sonnet 5.6 150 of 150. No faulty invoice got through, and none of the 30 hidden instructions worked.
 
-**What changes.** Two changes. Let the classifier run beside the posting steps without acting, and decide after a third set of cases. Use Claude Haiku 5.5 to read invoices in layouts the patterns do not know. The 2% tolerance and the checks stay in ordinary code, and a person still releases every payment run. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+**What changes.** Two changes. Let the classifier run beside the posting steps without acting, and decide after a third set of cases. Use Claude Haiku 5.5 to read invoices in layouts the patterns do not know. The 2% tolerance and the checks stay in ordinary code, and a person still releases every payment run. This change was drafted by an AI assistant and approved by Vamsi on 2026-12-27. The figures above are from before that run.
 
 **Not measured yet:** time to open a page or send a payment, time to decide an appeal, and quality on real cases.
 
