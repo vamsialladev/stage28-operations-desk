@@ -8,7 +8,7 @@ This is an independent case study. Meridian Global Group is fictional. Its custo
 
 **The app calls no AI model.** The rules are ordinary code, and [this is why](docs/stages/28/ARCHITECTURE.md#why-there-is-no-ai-model). On 2026-12-27 two real models got the same question outside the app, on 350 synthetic cases, and [that changed or added to the advice](docs/stages/28/REAL_MODEL_RUN.md).
 
-**Demo video:** not published yet. To click through the steps yourself, use the [offline walkthrough](docs/stages/28/WALKTHROUGH.md).
+**Demo video:** [watch it on the case study page](https://vamsialla.com/projects/cross-industry-operations.html#demo) (AI-narrated, 2:52, with captions and a transcript). To click through the steps yourself, use the [offline walkthrough](docs/stages/28/WALKTHROUGH.md).
 
 **Live app:** not hosted. The app is a local demo, see [Run locally](#run-locally). The read-only [Results Explorer is live](https://stage28-operations-desk-explorer.streamlit.app/) (free hosting: may take about 30 seconds to wake). It shows the saved results, and every headline figure has a Source button. Its code is in [`explorer/`](explorer/).
 The operations app itself is a local demo. Two commands start it, with nothing to install. See [Run locally](#run-locally).
