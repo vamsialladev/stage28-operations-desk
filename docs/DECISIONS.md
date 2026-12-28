@@ -54,32 +54,32 @@ refuses them any division's case, like any other tenant.
 ## Stage 28, operations
 
 **The owner approved the four recommendations, DEC-280001 to DEC-280004, on 2026-12-25, as recommended.** They are in [the memos](stages/28/DECISION_MEMOS.md).
-D-61 to D-66 below are how the code does it. An AI coding assistant (Claude Code) made them while building, and they are **drafted by AI, pending Vamsi's review**.
+D-61 to D-66 below are how the code does it. An AI coding assistant (Claude Code) made them while building, and they are **drafted by AI and approved by Vamsi on 2026-12-27**.
 
-**D-61. A paid refund is corrected with two new entries.** *(Drafted by AI, pending Vamsi's review.)* The first entry stays as it was. A reversal cancels it and a corrected entry replaces it. Only the
+**D-61. A paid refund is corrected with two new entries.** *(Approved by Vamsi on 2026-12-27.)* The first entry stays as it was. A reversal cancels it and a corrected entry replaces it. Only the
 difference is paid, under its own action key. Books and receipts are compared before anything is saved.
 
-**D-62. Setting the amount and releasing the money are two people's work.** *(Drafted by AI, pending Vamsi's review.)* This holds for $15 too. At $2,000 or more of corrected refund, two people release it.
+**D-62. Setting the amount and releasing the money are two people's work.** *(Approved by Vamsi on 2026-12-27.)* This holds for $15 too. At $2,000 or more of corrected refund, two people release it.
 
-**D-63. Stage 24 learns about other approved payments from a shared table.** *(Drafted by AI, pending Vamsi's review.)* Its agent stops at a second receipt for a case. A correction is one. Hiding it in a
+**D-63. Stage 24 learns about other approved payments from a shared table.** *(Approved by Vamsi on 2026-12-27.)* Its agent stops at a second receipt for a case. A correction is one. Hiding it in a
 second provider would have hidden real double payments as well, so the exact payment is recorded first and only an exact match is accepted.
 
-**D-64. The rule that picks a winner was saved before the first comparison.** *(Drafted by AI, pending Vamsi's review.)* For loyalty and invoices: reach 70% right, then fewest wrong, then
+**D-64. The rule that picks a winner was saved before the first comparison.** *(Approved by Vamsi on 2026-12-27.)* For loyalty and invoices: reach 70% right, then fewest wrong, then
 most right, and a tie goes to the simpler option. The forecast is chosen by fewest units wrong, and the stock rule by lowest cost. The simplest option won 1 of 4. The
 data was not changed afterwards. The Git history cannot show either point, because rule, data and results were committed together.
 
-**D-65. For stock we advise against the winner.** *(Drafted by AI, pending Vamsi's review.)* Margin first costs less on our measure and leaves one store without almost half of its goods. The measure does
+**D-65. For stock we advise against the winner.** *(Approved by Vamsi on 2026-12-27.)* Margin first costs less on our measure and leaves one store without almost half of its goods. The measure does
 not count shoppers who stay away.
 
-**D-66. No stand-in for missing exports.** *(Drafted by AI, pending Vamsi's review.)* The plan allowed one. The real exports exist, so a missing file makes the path incomplete.
+**D-66. No stand-in for missing exports.** *(Approved by Vamsi on 2026-12-27.)* The plan allowed one. The real exports exist, so a missing file makes the path incomplete.
 
 ## The real model run
 
-**D-150. Real models are asked beside the apps, never inside them.** *(Drafted by AI, pending Vamsi's review.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
+**D-150. Real models are asked beside the apps, never inside them.** *(Approved by Vamsi on 2026-12-27.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
 
-**D-151. A second result can overturn the first (Stage 28, DEC-280002).** *(Drafted by AI, pending Vamsi's review.)* On 200 new cases the classifier with notes and records got 196 right, and the posting steps 186. It is to run beside the steps without acting, until a third set of cases has been scored. Both of its wrong answers asked for a credit that was not due, one of them only too early. The new cases come from the generator of its training cases, which favors it.
+**D-151. A second result can overturn the first (Stage 28, DEC-280002).** *(Approved by Vamsi on 2026-12-27.)* On 200 new cases the classifier with notes and records got 196 right, and the posting steps 186. It is to run beside the steps without acting, until a third set of cases has been scored. Both of its wrong answers asked for a credit that was not due, one of them only too early. The new cases come from the generator of its training cases, which favors it.
 
-**D-152. A language model may read invoices, and nothing more (Stage 28, DEC-280004).** *(Drafted by AI, pending Vamsi's review.)* Claude Haiku 5.5 read 147 of 150 and our patterns 64. The checks stay in ordinary code, and a person releases every payment run.
+**D-152. A language model may read invoices, and nothing more (Stage 28, DEC-280004).** *(Approved by Vamsi on 2026-12-27.)* Claude Haiku 5.5 read 147 of 150 and our patterns 64. The checks stay in ordinary code, and a person releases every payment run.
 
 ## About this public copy
 
